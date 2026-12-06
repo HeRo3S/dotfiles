@@ -52,22 +52,21 @@ home-manager switch --flake .#laptop
 nix develop
 ```
 
-### Monitor Setup
+### Hyprland Monitor Setup
 
-`.config/hypr/monitors.conf.example` is the tracked template.
-`.config/hypr/monitors.conf` is the machine-local file Hyprland actually sources;
-it is untracked and ignored by Git.
+Hyprland 0.57+ uses `.config/hypr/hyprland.lua`. Its optional monitor overrides
+live in `.config/hypr/monitors.lua`, which is ignored by Git. Without that file,
+displays use their preferred modes and automatic placement.
 
 On a fresh setup, create the local file only if it does not already exist:
 
 ```sh
-cp -n .config/hypr/monitors.conf.example .config/hypr/monitors.conf
+cp -n .config/hypr/monitors.lua.example .config/hypr/monitors.lua
 ```
 
-Edit `monitors.conf` for that machine's displays, then run `hyprctl reload` if
-Hyprland is running. No profiles, selector scripts, or automatic setup hooks.
-`git reset --hard HEAD` preserves the local file. `git clean -fdx` can delete it,
-and resetting to an older commit that tracked it can overwrite it.
+If upgrading another machine, translate its old `monitors.conf` entries into
+`hl.monitor({ ... })` calls in `monitors.lua`; the Lua config does not read the
+old file. Validate with `Hyprland --verify-config -c "$PWD/.config/hypr/hyprland.lua"`.
 
 ## Configuration Options
 - `customCfg.graphics.*` - GPU configuration (NVIDIA/Intel)

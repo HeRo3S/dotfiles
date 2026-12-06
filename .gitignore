@@ -3,6 +3,7 @@ env.sh
 */result
 result
 .config/hypr/monitors.conf
+.config/hypr/monitors.lua
 .gitconfig-work
 .config/kitty/theme-current.conf
 .config/rofi/themes/catppuccin-current.rasi

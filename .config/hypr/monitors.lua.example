@@ -1,0 +1,7 @@
+-- Copy to monitors.lua and customize for this machine's displays.
+-- Without a local file, hyprland.lua uses preferred modes and automatic placement.
+-- https://wiki.hypr.land/Configuring/Core/Monitors/
+
+-- Example: two 1080p displays, with HDMI-A-2 on the left.
+-- hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@100", position = "0x0", scale = 1 })
+-- hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@100", position = "1920x0", scale = 1 })
