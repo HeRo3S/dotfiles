@@ -1,8 +1,8 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, pkgsNightly, ... }:
 
 {
   home.packages = with pkgs; [
-    vesktop
+    pkgsNightly.vesktop
     ani-cli
     qbittorrent
     jamesdsp
