@@ -1,25 +1,21 @@
 #!/usr/bin/env bash
 
-selected=$(find ~/Projects ~/personal ~/enterprise -mindepth 1 -maxdepth 1 -type d | fzf)
+selected=$(find ~/Projects ~/personal ~/enterprise -mindepth 1 -maxdepth 1 -type d | fzf --no-multi)
 if [[ -z "$selected" ]]; then
-    return 0
+    exit 0
 fi
 
 selected_name=$(basename "$selected" | tr ":,. " "____")
 
-switch_to() {
-    if ! { [ "$TERM" = "tmux-256color" ] && [ -n "$TMUX" ]; }; then
-        tmux attach-session -t "$selected_name"
-    else
-        tmux switch-client -t "$selected_name"
-    fi
-}
+target="=$selected_name"
 
-if tmux has -t="$selected_name" 2>/dev/null; then
-    switch_to
-    return 0
+if ! tmux has-session -t "$target" 2>/dev/null; then
+    tmux new-session -d -s "$selected_name" -c "$selected" \
+        env TMUX_SESSIONIZER_READY=1 zsh -l || exit
 fi
 
-tmux new-session -ds "$selected_name" -c "$selected"
-tmux send-keys -t "$selected_name" "tmux-ready" ^m
-switch_to
+if [[ -n "$TMUX" ]]; then
+    tmux switch-client -t "$target"
+else
+    tmux attach-session -t "$target"
+fi

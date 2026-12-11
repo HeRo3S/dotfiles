@@ -55,4 +55,17 @@ if type keychain >/dev/null 2>&1; then
   # eval "$(keychain --eval --quiet)" # This will try to load default keys
 fi
 
-
+if [[ -n "$TMUX_SESSIONIZER_READY" && -n "$TMUX_PANE" ]]; then
+    # Run after devenv's precmd hook. An activated shell inherits the request
+    # from its parent, so record completion on the pane, not in either shell.
+    _tmux_sessionizer_ready() {
+        add-zsh-hook -d precmd _tmux_sessionizer_ready
+        unset TMUX_SESSIONIZER_READY
+        [[ -z "$(tmux show-options -pqv -t "$TMUX_PANE" @sessionizer_ready)" ]] || return 0
+        tmux set-option -p -t "$TMUX_PANE" @sessionizer_ready 1 || return 0
+        "$HOME/scripts/tmux-ready.sh"
+        return 0
+    }
+    autoload -Uz add-zsh-hook
+    add-zsh-hook precmd _tmux_sessionizer_ready
+fi
