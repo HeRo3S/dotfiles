@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # Set your time zone.
@@ -16,7 +16,7 @@
     LC_NUMERIC = "vi_VN";
     LC_PAPER = "vi_VN";
     LC_TELEPHONE = "vi_VN";
-    LC_TIME = "vi_VN";
+    LC_TIME = "ja_JP.UTF-8";
   };
 
   i18n.inputMethod = {
