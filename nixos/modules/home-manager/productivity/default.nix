@@ -1,5 +1,5 @@
 { config, pkgs, lib, ... }:
 
 {
-  imports = [ ./multimedia ./office ./programming ];
+  imports = [ ./language-learning ./multimedia ./office ./programming ];
 }
