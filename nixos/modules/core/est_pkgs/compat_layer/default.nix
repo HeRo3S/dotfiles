@@ -10,6 +10,7 @@ in {
     wineWow64Packages.staging
     winetricks
     pkgs2505.bottles
+    lutris
     dxvk
     bleedingEdge.protonup-qt
   ];
